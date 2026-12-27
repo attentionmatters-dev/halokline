@@ -20,7 +20,7 @@ halokline uses the shared building blocks of the Attention Matters software fact
 | Secret scan | `.github/workflows/ci.yml`, job *Secret scan* | same | – |
 | Keys and tokens: avoid, cut, date, list | `CLAUDE.md` | adapted | Retained key rules; explicit budget approval. |
 | Dependency updates | `.github/dependabot.yml` | same | GitHub Actions only until the project has dependencies. |
-| Branch protection | `.github/rulesets/protect-main.json` | same | Applied by the owner in the repository settings; the CodeQL rule is still to be added there. |
+| Branch protection | `.github/rulesets/protect-main.json` | same | Applied by the owner in the repository settings; the CodeQL rule is there a ruleset of its own, *codeql-main*. |
 | Platform contract | fruehlux `docs/platform-contract.md` | pending | Only if the project runs on fruehlux. |
 | Evaluation as a gate | `docs/research/plan.md` | pending | Protocol defined; executable baseline not yet built. |
 | Private vulnerability reporting | `SECURITY.md` | pending | Owner enables in repository settings. |
