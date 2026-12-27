@@ -1,0 +1,19 @@
+# Settings of the checks. Once the project has Python code of its own, add a table
+# [project] with name, version and requires-python, then run
+# `uv add --dev mypy pytest pytest-cov`; it creates the lock file.
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "BLE"]
+
+[tool.mypy]
+explicit_package_bases = true
+
+[tool.coverage.run]
+source = ["."]
+omit = ["tests/*", ".venv/*"]
+
+[tool.coverage.report]
+include_namespace_packages = true

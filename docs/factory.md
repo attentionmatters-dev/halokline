@@ -14,17 +14,16 @@ halokline uses the shared building blocks of the Attention Matters software fact
 | Threat model | `docs/architecture/threat-model.md` | adapted | Initial conceptual data flows; controls not verified. |
 | Quality goals | `docs/development/quality.md` | adapted | Initial goals; measurable experiment thresholds before runs. |
 | Single check entry point | `tools/check.sh` | same | – |
-| Commit hygiene, pull request title check | `tools/check_commit_hygiene.py`, `tools/check_pr_title.py`, `.github/workflows/ci.yml` | same | – |
+| Quality gate, commit hygiene, pull request title check | `tools/gate.sh`, `.github/workflows/ci.yml` (version), `tools/*-exceptions.txt`, `pyproject.toml` | same | Shared repository [quality-gate](https://github.com/attentionmatters-dev/quality-gate). |
+| Security analysis | `.github/workflows/codeql.yml` | same | Public repositories only. |
 | Removal of tool attribution | `tools/strip_attribution.py`, `.github/workflows/strip-attribution.yml` | same | – |
-| Actions pinned to commit SHAs, minimal permissions | `tools/check_action_pins.py` | same | – |
-| File size at most 300 lines | `tools/check_file_size.py` | same | – |
 | Secret scan | `.github/workflows/ci.yml`, job *Secret scan* | same | – |
 | Keys and tokens: avoid, cut, date, list | `CLAUDE.md` | adapted | Retained key rules; explicit budget approval. |
 | Dependency updates | `.github/dependabot.yml` | same | GitHub Actions only until the project has dependencies. |
-| Branch protection | `.github/rulesets/protect-main.json` | same | Imported by the owner in the repository settings. |
+| Branch protection | `.github/rulesets/protect-main.json` | same | Applied by the owner in the repository settings; the CodeQL rule is still to be added there. |
 | Platform contract | fruehlux `docs/platform-contract.md` | pending | Only if the project runs on fruehlux. |
 | Evaluation as a gate | `docs/research/plan.md` | pending | Protocol defined; executable baseline not yet built. |
 | Private vulnerability reporting | `SECURITY.md` | pending | Owner enables in repository settings. |
 | Learning and evidence | `docs/development/learning-method.md` | adapted | Pilot targeted technical depth and transfer; return findings to Attention Matters. |
 
-The scripts in `tools/` have their reference implementation and tests in fruehlux.
+`public_write_guard.py` and `strip_attribution.py` have their reference implementation and tests in fruehlux, the quality gate in [quality-gate](https://github.com/attentionmatters-dev/quality-gate).
