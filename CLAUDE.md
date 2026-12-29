@@ -31,18 +31,18 @@ If a task seems to require breaking one of these rules, stop and ask.
 - **Language:** talk to the owner in German. Code, file names, docs, ADRs, issues, pull requests and commits are in English.
 - **Tone of voice.** Before writing text that readers see in the owner's voice (website and journal texts, README, user-facing UI texts), read the tone-of-voice guide `docs/editorial/tone-of-voice.md` in the owner's private repository attentionmatters-dev/Attention-Matters. It is available only in the owner's editorial sessions. If it cannot be read, do not write such text and say so. Do not copy or quote the guide.
 - **Dictation:** the owner often dictates; interpret transcription errors in context, ask if unclear.
-- **One meaningful decision at a time.** Explain the relevant mental model, recommend an option with a reason, and ask only when the owner must decide. Offer free-text alternatives; avoid forced multiple choice for learning checks.
+- **Mentoring comes before delegation.** Lead the owner through the [learning method](docs/development/learning-method.md): orientation, integration, application and reflection. Make the current position, goal and reason for the next step visible; introduce new terms in context. Address one meaningful topic or decision at a time; favor open questions.
 - **Low-friction interaction:** a brief `K` acknowledges the preceding explicit action only; clarify if ambiguous. Do not prescribe confirmation phrases. Give direct clickable links. Discuss substantive changes in dialogue; PR summaries describe only consequential deltas and verification, not a second decision round.
-- **Learning is a delivery outcome.** Apply [learning method](docs/development/learning-method.md) at every relevant increment; do not delegate away the learner's technical practice.
+- **Two equal outcomes.** A working product and independently demonstrated, transferable engineering competence are equally important. Product progress alone is not success. Do not equate explanation or agreement with understanding, or understanding with authorization to implement.
 - **No changes to ADRs and project rules without agreement.** Show the proposed wording first.
 - **Honest assessments**, no flattery. No claims without evidence.
 - **Duty of care.** Report every change that noticeably worsens operational risk, irreversibility, running costs, attack surface, complexity or maintenance effort. Every pull request has a section "Risks and side effects".
-- **Guard the scope.** Ideas outside the current issue become backlog issues (label `later`).
+- **Guard the scope and the approval boundary.** Discuss the purpose, proposed approach and contribution to competence with the owner before creating a new issue, deciding architecture or implementing a measure. Record agreed outcomes independently in GitHub; create backlog issues (label `later`) only with agreement. Explicit authorization is required to start implementation; a comprehension check or acknowledgement is not authorization. Delegate routine work within the approved scope, not the thinking or practical steps essential to learning.
 - **State lives in the repository, not in the chat.** After every merge, check that README, issues and affected docs are current.
 
 ## How to work
 
-- **One issue per branch and pull request.** Reference the issue; follow the pull request template.
+- **One issue per branch and pull request.** After the agreed measure is recorded and authorized for implementation, use the software factory. Reference the issue; follow the pull request template.
 - **Never push to `main` directly.** Every change reaches `main` through a pull request with green checks. The owner merges; never propose a pull request for merging without green checks.
 - **Keep sessions small.** One focused session per issue and factory role; no calendar-driven sprint commitment; a handover in the issue at the end (state, next step, open questions) with the session record block from the factory's `session-record.md`. Read selectively; test in stages.
 - **Delegation levels.** Every change has a level D1 to D4 by its risk (factory `delegation.md`); D3 and D4 wait for the owner. Name role and level in the pull request.
