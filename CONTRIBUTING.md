@@ -4,8 +4,8 @@ How work flows from an idea to a merged change. It applies to human and AI-assis
 
 ## Workflow
 
-1. **Issue:** work starts as a GitHub issue: a story, an enabler or a bug.
-2. **Ready:** an issue is picked up only when it meets the Definition of Ready.
+1. **Discuss and agree:** establish the goal, the proposed measure and its contribution to competence with the owner before recording a new issue or architectural decision. The lead records the agreed result in GitHub as a story, enabler or bug.
+2. **Ready:** an issue is picked up only when it meets the Definition of Ready and the owner has authorized implementation.
 3. **Branch:** a short-lived branch from `main`, e.g. `feat/12-short-description`.
 4. **Pull request:** references the issue and completes the pull request template.
 5. **Merge:** squash merge once CI is green and the Definition of Done is met. The owner merges.
@@ -14,7 +14,7 @@ Work iteratively against the nearest product or competence constraint, without f
 
 ## Definition of Ready
 
-- [ ] Purpose clear (story: *so that …*; enabler: what it serves).
+- [ ] Purpose clear (story: *so that …*; enabler: what it serves); discussed and agreed with the owner, with explicit implementation authorization.
 - [ ] Acceptance criteria are testable.
 - [ ] Small enough for one pull request: at most one new module and about 300 lines of production code.
 - [ ] Dependencies known; open questions that would change the solution answered.
@@ -28,7 +28,7 @@ Work iteratively against the nearest product or competence constraint, without f
 - [ ] Decisions that are hard to reverse are recorded as an ADR.
 - [ ] Threat model checked: `Threat model: unchanged | updated`.
 - [ ] README and affected docs updated.
-- [ ] For research changes: method, evidence and limitations recorded; applicable learning checkpoint and next constraint identified.
+- [ ] For research changes: method, evidence and limitations recorded; applicable learning checkpoint and next constraint identified. Product acceptance and evidence of competence are distinct; assess learning at meaningful increments, not every pull request.
 
 ## Commit identity and hygiene
 
