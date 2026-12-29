@@ -1,6 +1,8 @@
 """The pipeline from the command line to the stored file."""
 
 import json
+import os
+import signal
 from pathlib import Path
 from typing import Any
 
@@ -9,6 +11,8 @@ import pytest
 from evaluation import __main__ as cli
 from evaluation import ollama, records
 from tests.fake_ollama import LAST, FakeOllama, piece
+
+HEAD = 'id = "x"\nversion = "1"\ncounting_rule = "r"\nprompt = "p"\n'
 
 
 def stored(runs: Path) -> dict[str, Any]:
@@ -94,13 +98,65 @@ def test_interrupted_assessment_changes_nothing(
     assert stored(runs) == before
 
 
+def test_nothing_covered_is_shown_as_zero(
+    server: FakeOllama,
+    runs: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    cli.main(["run"])
+    answer_with(monkeypatch, "m", "m", "m", "")
+    cli.main(["assess"])
+    output = capsys.readouterr().out
+    assert "Counting rule: Equivalent wording counts." in output
+    assert "0/3 = 0%" in output
+
+
+def test_assess_takes_the_latest_run_and_keeps_the_others(
+    server: FakeOllama, runs: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    cli.main(["run"])
+    cli.main(["run"])
+    first, second = sorted(runs.iterdir())
+    before = first.read_text(encoding="utf-8")
+    answer_with(monkeypatch, "c", "c", "c", "")
+    cli.main(["assess"])
+    assert first.read_text(encoding="utf-8") == before
+    assert json.loads(second.read_text(encoding="utf-8"))["score"]["recall"] == 1.0
+
+
+def test_second_interrupt_does_not_lose_the_answer(
+    server: FakeOllama, runs: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    chat, save = ollama.chat, records.save_new
+
+    def interrupt(*_: object) -> None:
+        os.kill(os.getpid(), signal.SIGINT)
+
+    def interrupted_chat(model: str, prompt: str, settings: ollama.Settings, **_: Any) -> Any:
+        return chat(model, prompt, settings, on_text=interrupt)
+
+    def interrupted_save(*arguments: Any) -> Path:
+        interrupt()
+        return save(*arguments)
+
+    monkeypatch.setattr(ollama, "chat", interrupted_chat)
+    monkeypatch.setattr(records, "save_new", interrupted_save)
+    assert cli.main(["run"]) == 1
+    reply = stored(runs)["reply"]
+    assert (reply["status"], reply["text"]) == (ollama.ABORTED, "Erste Frage. ")
+    assert signal.getsignal(signal.SIGINT) is signal.default_int_handler
+
+
 def test_answer_cannot_steer_the_terminal(
     server: FakeOllama, runs: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    server.stream = [piece("a\x1b[2Jb"), LAST]
+    server.stream = [piece("a\x1b[2Jb Art.\u00a050"), LAST]
     cli.main(["run"])
-    assert "\x1b" not in capsys.readouterr().out
-    assert stored(runs)["reply"]["text"] == "a\x1b[2Jb"
+    output = capsys.readouterr().out
+    assert "\x1b" not in output
+    assert "Art. 50" in output
+    assert stored(runs)["reply"]["text"] == "a\x1b[2Jb Art.\u00a050"
 
 
 def test_errors_are_short_messages(
@@ -118,7 +174,13 @@ def test_errors_are_short_messages(
 
 @pytest.mark.parametrize(
     "content",
-    ['id = "x"', 'id = "x"\nversion = "1"\nprompt = "p"\n[[reference]]\nid = "R1"'],
+    [
+        'id = "x"',
+        HEAD + 'reference = "R1"',
+        HEAD + '[[reference]]\nid = "R1"',
+        HEAD.replace("x", "a/b") + '[[reference]]\nid = "R1"\ncriterion = "c"',
+        HEAD + 'checked = 2026-12-29\n[[reference]]\nid = "R1"\ncriterion = "c"',
+    ],
 )
 def test_damaged_case_is_rejected(tmp_path: Path, content: str) -> None:
     path = tmp_path / "case.toml"

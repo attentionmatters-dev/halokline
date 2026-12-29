@@ -32,13 +32,15 @@ You need [Ollama](https://ollama.com/download) and [uv](https://docs.astral.sh/u
 
 A change to the prompt or the reference needs a new `version`. Every run stores the full case and its hash, so an old run stays readable.
 
+**Counting rule:** equivalent wording counts, but you do not infer a point that the answer does not make. The constructed sample in issue #3 shows it: "Das Unternehmen muss den Kundenservice als KI kennzeichnen. Klären Sie, wie die Kunden darüber informiert werden." covers R1. R2 is missing, because a disclosure alone does not ask whether the AI is recognizable anyway. R3 is missing, because nobody is named as provider. Recall: 1/3.
+
 ## What a run stores
 
 Each run is one JSON file in `artifacts/private/runs/`, which git ignores.
 
 | Part | Content |
 |---|---|
-| `case` | Prompt, reference items, version, hash |
+| `case` | Prompt, reference items, counting rule, version, hash |
 | `model` | Name, digest of the exact weights, size, quantization, Ollama version |
 | `settings` | Temperature, seed, context length, longest answer |
 | `reply` | Answer, status, reason for the end, tokens, total time, loading time |

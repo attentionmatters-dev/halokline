@@ -6,6 +6,10 @@ version = "1"
 status = "Source-backed draft, not reviewed by a legal expert"
 source = "Regulation (EU) 2024/1689, Article 50(1), consolidated text of 2026-07-27"
 source_url = "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX%3A02024R1689-20260727"
+counting_rule = """
+Equivalent wording counts. Do not infer a point that the answer does not make. \
+Example from issue #3: "Klären Sie, wie die Kunden darüber informiert werden" covers R1, \
+although it asks how and not whether; it covers neither R2 nor R3."""
 
 prompt = """
 Ein mittelständisches Unternehmen in Deutschland plant einen KI-Chatbot für den \

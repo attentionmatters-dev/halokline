@@ -29,16 +29,25 @@ def load_case(path: Path) -> Record:
     """Read a test case; the hash shows later whether prompt or reference were changed."""
     content = path.read_bytes()
     case: Record = tomllib.loads(content.decode("utf-8"))
-    for key in ("id", "version", "prompt", "reference"):
+    for key in ("id", "version", "counting_rule", "prompt", "reference"):
         if not case.get(key):
             raise ValueError(f"{path.name}: {key} is missing")
+    if not re.fullmatch(r"[A-Za-z0-9-]+", str(case["id"])):
+        raise ValueError(f"{path.name}: id may contain letters, digits and hyphens only")
+    if not isinstance(case["reference"], list):
+        raise ValueError(f"{path.name}: reference must be a list of items")
     for item in case["reference"]:
-        if not item.get("id") or not item.get("criterion"):
+        if not isinstance(item, dict) or not item.get("id") or not item.get("criterion"):
             raise ValueError(f"{path.name}: every reference item needs id and criterion")
         item["criterion"] = item["criterion"].strip()
     case["prompt"] = case["prompt"].strip()
+    case["counting_rule"] = case["counting_rule"].strip()
     ids = [item["id"] for item in case["reference"]]
     scoring.score(ids, dict.fromkeys(ids, scoring.UNREVIEWED), answer_complete=False)
+    try:
+        json.dumps(case)
+    except TypeError as error:
+        raise ValueError(f"{path.name}: write dates and times in quotes") from error
     return case | {"sha256": hashlib.sha256(content).hexdigest()}
 
 
@@ -57,12 +66,17 @@ def code_revision() -> str | None:
 
 
 def new_record(
-    case: Record, model: Record, settings: ollama.Settings, reply: ollama.Reply, started: datetime
+    case: Record,
+    model: Record,
+    settings: ollama.Settings,
+    reply: ollama.Reply,
+    started: datetime,
+    revision: str | None,
 ) -> Record:
     record: Record = {
         "schema_version": SCHEMA_VERSION,
         "started_at": started.astimezone(UTC).isoformat(timespec="seconds"),
-        "code_revision": code_revision(),
+        "code_revision": revision,
         "case": case,
         "model": model,
         "settings": asdict(settings),
@@ -111,8 +125,9 @@ def save_new(record: Record, started: datetime, folder: Path) -> Path:
     model = re.sub(r"[^A-Za-z0-9.]+", "-", record["model"]["name"])
     stamp = started.astimezone(UTC).strftime("%Y%m%dT%H%M%S%fZ")
     path = folder / f"{stamp}-{record['case']['id']}-{model}.json"
+    content = _dump(record)
     with path.open("x", encoding="utf-8") as file:
-        file.write(_dump(record))
+        file.write(content)
     return path
 
 

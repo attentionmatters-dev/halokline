@@ -6,8 +6,10 @@ Usage: uv run python -m evaluation {run,assess,show} [--help]
 from __future__ import annotations
 
 import argparse
+import signal
 import sys
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
+from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -18,6 +20,7 @@ ANSWERS = {"c": scoring.COVERED, "m": scoring.MISSING, "u": scoring.UNREVIEWED}
 
 def printable(text: str) -> str:
     """Drop control characters: the answer of a model must not steer the terminal."""
+    text = text.replace("\N{NO-BREAK SPACE}", " ").replace("\N{NARROW NO-BREAK SPACE}", " ")
     return "".join(char for char in text if char in "\n\t" or char.isprintable())
 
 
@@ -35,7 +38,8 @@ def report(record: records.Record) -> str:
         f"Answer:       {reply['status']}" + (f" ({reply['error']})" if reply["error"] else ""),
         f"Tokens:       prompt {_value(reply['prompt_tokens'])}, "
         f"answer {_value(reply['answer_tokens'])}",
-        f"Time:         total {_value(reply['total_seconds'], ' s')}, "
+        f"Time:         {reply['wall_clock_seconds']} s measured here; Ollama reports "
+        f"total {_value(reply['total_seconds'], ' s')}, "
         f"of which loading {_value(reply['load_seconds'], ' s')}",
     ]
     labels = record["assessment"]["labels"]
@@ -48,6 +52,21 @@ def report(record: records.Record) -> str:
     return printable("\n".join(lines))
 
 
+@contextmanager
+def single_interrupt() -> Iterator[None]:
+    """Let only the first Ctrl+C through, so that a second one cannot prevent saving."""
+
+    def stop(*_: object) -> None:
+        signal.signal(signal.SIGINT, signal.SIG_IGN)
+        raise KeyboardInterrupt
+
+    previous = signal.signal(signal.SIGINT, stop)
+    try:
+        yield
+    finally:
+        signal.signal(signal.SIGINT, previous)
+
+
 def run(arguments: argparse.Namespace) -> int:
     case = records.load_case(arguments.case)
     settings = ollama.Settings(
@@ -58,15 +77,17 @@ def run(arguments: argparse.Namespace) -> int:
     )
     model = ollama.identify(arguments.model)
     print(f"Asking {model['name']}. Loading can take a while; Ctrl+C stops and keeps the text.\n")
+    revision = records.code_revision()
     started = datetime.now(UTC)
-    reply = ollama.chat(
-        model["name"],
-        case["prompt"],
-        settings,
-        on_text=lambda text: print(printable(text), end="", flush=True),
-    )
-    record = records.new_record(case, model, settings, reply, started)
-    path = records.save_new(record, started, records.RUNS)
+    with single_interrupt():
+        reply = ollama.chat(
+            model["name"],
+            case["prompt"],
+            settings,
+            on_text=lambda text: print(printable(text), end="", flush=True),
+        )
+        record = records.new_record(case, model, settings, reply, started, revision)
+        path = records.save_new(record, started, records.RUNS)
     print(f"\n\n{report(record)}\nSaved:        {path}")
     return 0 if records.is_complete(record) else 1
 
@@ -89,6 +110,7 @@ def assess(arguments: argparse.Namespace) -> int:
         print(f"{report(record)}\nOnly a complete answer can be assessed.")
         return 1
     print(f"{printable(record['reply']['text'])}\n\nRun: {path}")
+    print(f"\nCounting rule: {printable(record['case']['counting_rule'])}")
     old = record["assessment"]
     labels = {
         item["id"]: ask_label(item, old["labels"][item["id"]])
@@ -141,7 +163,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     except (ollama.OllamaError, OSError, ValueError) as error:
         print(f"Error: {printable(str(error))}", file=sys.stderr)
     except (KeyboardInterrupt, EOFError):
-        print("\nStopped, nothing was changed.", file=sys.stderr)
+        print("\nStopped, nothing was saved.", file=sys.stderr)
     return 2
 
 

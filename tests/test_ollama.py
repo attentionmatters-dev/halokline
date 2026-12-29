@@ -45,6 +45,7 @@ def test_request_carries_model_prompt_and_settings(server: FakeOllama) -> None:
     [
         ([piece("Erste"), LAST | {"done_reason": "length"}], ollama.TRUNCATED, "Erste"),
         ([LAST], ollama.EMPTY, ""),
+        ([piece(" \n"), LAST], ollama.EMPTY, " \n"),
         ([piece("Erste")], ollama.FAILED, "Erste"),
         ([piece("Erste"), {"error": "out of memory"}], ollama.FAILED, "Erste"),
     ],
