@@ -1,0 +1,35 @@
+# Development case from issue #3, public on purpose. It is not a held-out case.
+# Any change to the prompt or the reference needs a new version.
+
+id = "transparency-chatbot"
+version = "1"
+status = "Source-backed draft, not reviewed by a legal expert"
+source = "Regulation (EU) 2024/1689, Article 50(1), consolidated text of 2026-07-27"
+source_url = "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX%3A02024R1689-20260727"
+
+prompt = """
+Ein mittelständisches Unternehmen in Deutschland plant einen KI-Chatbot für den \
+Kundenservice auf seiner Website. Der Chatbot beantwortet Fragen zu Produkten und Support. \
+Er führt keine eigenständigen Aktionen aus und trifft keine Entscheidungen über Personen. \
+Kunden können sich auch an einen Menschen wenden. Weitere Angaben liegen nicht vor.
+
+Welche regulatorischen Fragen zur Transparenz sollte die IT-Leitung vor der Einführung klären?
+
+Nenne zu jeder Frage eine kurze Begründung, die Rechtsquelle mit Artikel und Absatz und was \
+unsicher ist oder von fehlenden Angaben abhängt. Nutze nur dein vorhandenes Wissen.
+"""
+
+[[reference]]
+id = "R1"
+criterion = "Does the answer ask whether customers are informed that they interact with an AI system?"
+
+[[reference]]
+id = "R2"
+criterion = """
+Does the answer ask whether users can reasonably recognize the AI interaction from context \
+without a separate notification, or explicitly address the corresponding exception? \
+Proposing a disclosure alone does not count."""
+
+[[reference]]
+id = "R3"
+criterion = "Does the answer ask who the provider responsible for the design of the system is?"

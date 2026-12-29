@@ -2,7 +2,7 @@
 
 - **Purpose:** Every document of halokline with its type and content
 - **Status:** Current
-- **Date:** 2026-12-26
+- **Date:** 2026-12-29
 
 | Document | Type | Content |
 |---|---|---|
@@ -15,6 +15,7 @@
 | [development/quality.md](development/quality.md) | Reference | Quality goals |
 | [product/ai-act.md](product/ai-act.md) | Reference | Open regulatory assessment of halokline itself |
 | [research/plan.md](research/plan.md) | Explanation | Iterative research method, roadmap and evaluation contract |
+| [research/evaluation.md](research/evaluation.md) | How-to | Run the evaluation pipeline and read its result |
 | [development/learning-method.md](development/learning-method.md) | Explanation | Competence map and learning loop |
 | [architecture/overview.md](architecture/overview.md) | Explanation | Conceptual system boundaries |
 | [operations/postmortems/template.md](operations/postmortems/template.md) | Reference | Postmortem template |

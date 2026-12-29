@@ -1,7 +1,7 @@
 # Architecture overview
 
-- **Status:** Concept, no deployment
-- **Date:** 2026-12-26
+- **Status:** Concept, no deployment; only a [local evaluation](../research/evaluation.md) is implemented
+- **Date:** 2026-12-29
 
 ## System boundary
 
