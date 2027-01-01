@@ -10,10 +10,11 @@ Build an AI-supported dialogue that helps IT leaders understand the regulatory q
 The project builds transferable competence in model selection, knowledge access, adaptation, evaluation, secure deployment and operation through practical product engineering.
 
 ## Status
-Bootstrap and project framing; no application or experimental results yet.
+A first evaluation pipeline asks a local model one test case and calculates the recall from a manual assessment. No application or experimental results yet.
 
 - [Vision](docs/product/vision.md)
 - [Research plan and roadmap](docs/research/plan.md)
+- [Evaluation of a local model](docs/research/evaluation.md)
 - [Documentation map](docs/README.md)
 - [Contribution and learning workflow](CONTRIBUTING.md)
 - [Agent instructions](AGENTS.md)

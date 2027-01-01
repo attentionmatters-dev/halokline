@@ -23,7 +23,7 @@ halokline uses the shared building blocks of the Attention Matters software fact
 | Dependency updates | `.github/dependabot.yml` | same | GitHub Actions only until the project has dependencies. |
 | Branch protection | `.github/rulesets/protect-main.json` | same | Applied by the owner in the repository settings; the CodeQL rule is there a ruleset of its own, *codeql-main*. |
 | Platform contract | fruehlux `docs/platform-contract.md` | pending | Only if the project runs on fruehlux. |
-| Evaluation as a gate | `docs/research/plan.md` | pending | Protocol defined; executable baseline not yet built. |
+| Evaluation as a gate | `docs/research/plan.md` | pending | Protocol and first manual evaluation of one case exist (`docs/research/evaluation.md`); no automatic gate. |
 | Private vulnerability reporting | `SECURITY.md` | pending | Owner enables in repository settings. |
 | Learning and evidence | `docs/development/learning-method.md` | adapted | Equal product and competence outcomes; orientation, integration, application and reflection; evidence at meaningful increments, not every PR. Return findings to Attention Matters. |
 

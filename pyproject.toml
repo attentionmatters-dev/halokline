@@ -1,6 +1,11 @@
-# Settings of the checks. Once the project has Python code of its own, add a table
-# [project] with name, version and requires-python, then run
-# `uv add --dev mypy pytest pytest-cov`; it creates the lock file.
+# Settings of the project and its checks. The evaluation uses the standard library only.
+
+[project]
+name = "halokline"
+version = "0.1.0"
+description = "Evaluation of language models for an AI Regulatory Check"
+requires-python = ">=3.12"
+dependencies = []
 
 [tool.ruff]
 line-length = 100
@@ -11,9 +16,20 @@ select = ["E", "F", "W", "I", "B", "UP", "BLE"]
 [tool.mypy]
 explicit_package_bases = true
 
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
 [tool.coverage.run]
 source = ["."]
 omit = ["tests/*", ".venv/*"]
 
 [tool.coverage.report]
 include_namespace_packages = true
+
+[dependency-groups]
+dev = [
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+]
