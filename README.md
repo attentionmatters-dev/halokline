@@ -1,5 +1,7 @@
 # halokline
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/attentionmatters-dev/halokline/badge)](https://scorecard.dev/viewer/?uri=github.com/attentionmatters-dev/halokline)
+
 Applied AI Research & Engineering — designing, evaluating and operating LLM-based systems through the development of an AI Regulatory Check.
 
 ## Purpose

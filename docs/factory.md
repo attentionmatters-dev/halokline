@@ -16,6 +16,7 @@ halokline uses the shared building blocks of the Attention Matters software fact
 | Single check entry point | `tools/check.sh` | same | – |
 | Quality gate, commit hygiene, pull request title check | `tools/gate.sh`, `.github/workflows/ci.yml` (version), `tools/*-exceptions.txt`, `pyproject.toml` | same | Shared repository [quality-gate](https://github.com/attentionmatters-dev/quality-gate). |
 | Security analysis | `.github/workflows/codeql.yml` | same | Public repositories only. |
+| Public security rating | `.github/workflows/scorecard.yml`, badge in `README.md` | same | OpenSSF Scorecard, weekly; public repositories only. |
 | Removal of tool attribution | `tools/strip_attribution.py`, `.github/workflows/strip-attribution.yml` | same | – |
 | Secret scan | `.github/workflows/ci.yml`, job *Secret scan* | same | – |
 | Keys and tokens: avoid, cut, date, list | `CLAUDE.md` | adapted | Retained key rules; explicit budget approval. |
